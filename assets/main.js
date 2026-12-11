@@ -123,9 +123,9 @@ $(function() {
 		if(!createArticles)
 			return false;
 		
-		//grab form fields and covert body to simple html
+		//grab form fields and covert body to simple html, escaping the plain text so it can't become live markup
 		var artName = $('#article-name').val();
-		var artBody = '<p>' + $('#article-body').val().replace(/\r\n|\r|\n/g,"</p><p>") + '</p>';
+		var artBody = '<p>' + $('<div>').text($('#article-body').val()).html().replace(/\r\n|\r|\n/g,"</p><p>") + '</p>';
 		//remove empty paragraphs
 		artBody = artBody.replace(/<p><\/p>/g, "");
 		
@@ -143,7 +143,8 @@ $(function() {
 			
 			//set the ajax settings
 			var createArticleApiSettings = {
-				url:"https://app.knowledgeowl.com/api/head/article.json?_authbykey={{setting.apikey}}",
+				url:"https://app.knowledgeowl.com/api/head/article.json",
+        headers: { 'Authorization': 'Bearer {{setting.apikey}}' },
 				type:'POST',
 				dataType: 'json',
 				contentType: 'application/json',
@@ -243,6 +244,7 @@ $(function() {
 		//set the ajax settings
 		var articleApiSettings = {
 			url:'https://app.knowledgeowl.com/javascript/remote-suggest?type=article&zid=' + ticketID + '&limit=' + articleLimit + '&kbid={{setting.kbid}}&phrase=' + encodeURIComponent(phrase) + ignoreSearchResultsParam,
+      headers: { 'Authorization': 'Bearer {{setting.apikey}}' },
 			type:'GET',
 			dataType: 'json',
 			contentType: 'application/json',
